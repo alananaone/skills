@@ -362,14 +362,16 @@ def cmd_check(ws, args):
     problems = []
     add = problems.append
 
+    entries = {n: nfc(read(ws.root / n)) for n in ENTRY_FILES if (ws.root / n).exists()}
+    # 規則寫在哪一份都可以，其他入口檔能一路指到它就算通
+    reached = {n for n, text in entries.items() if nfc(ws.home.name) in text}
+    for _ in entries:
+        reached |= {n for n, text in entries.items() if any(r in text for r in reached if r != n)}
     for name in ENTRY_FILES:
-        path = ws.root / name
-        if not path.exists():
+        if name not in entries:
             add(f"缺少入口檔 {name}，讀這個檔名的 agent 不會看到規則")
-        elif name == "AGENTS.md" and nfc(ws.home.name) not in nfc(read(path)):
-            add(f"AGENTS.md 沒有指向 {nfc(ws.home.name)}/")
-        elif name != "AGENTS.md" and not any(k in nfc(read(path)) for k in ("AGENTS.md", nfc(ws.home.name))):
-            add(f"{name} 沒有指向 AGENTS.md 或 {nfc(ws.home.name)}/")
+        elif name not in reached:
+            add(f"{name} 沒有指向 {nfc(ws.home.name)}/，也沒有指向其他入口檔")
 
     top = subdirs(ws.root)
     work = [d for d in top if d.name.startswith("02")]
@@ -380,7 +382,7 @@ def cmd_check(ws, args):
             if nfc(folder.name) not in text:
                 add(f"索引漏列資料夾：{ws.rel(folder)}")
         for ref in sorted(set(re.findall(r"`([^`\n]+/[^`\n]*)`", text))):
-            if re.search(r"[<>*{}]|://|^[/~]|YYYY", ref):
+            if re.search(r"[<>*{}]|://|^[/~]|YYYY|\s[~/-]", ref):
                 continue
             if not any((base / ref).exists() for base in [ws.root, ws.home, *top]):
                 add(f"索引指向不存在的路徑：{ref}")
@@ -419,7 +421,8 @@ def cmd_check(ws, args):
         stamps = [ROW.match(r).group(1) for r in rows]
         if len(rows) > ws.cfg["keep_rows"]:
             add(f"log 有 {len(rows)} 列，超過 {ws.cfg['keep_rows']}，請執行 rotate")
-        swapped = sum(a < b for a, b in zip(stamps, stamps[1:]))
+        # 只寫日期的紀錄不知道時間，同一天內不算顛倒
+        swapped = sum(a[:len(b)] < b[:len(a)] for a, b in zip(stamps, stamps[1:]))
         if swapped:
             add(f"log 有 {swapped} 處時間順序顛倒")
         long_rows = sum(len(cells(r)[2]) > ws.cfg["max_summary"] for r in rows if len(cells(r)) > 2)

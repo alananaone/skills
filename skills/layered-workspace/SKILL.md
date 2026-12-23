@@ -58,7 +58,7 @@ W rotate                         # 把舊紀錄移到按月的檔案
 
 **新的工作區**：問清楚有哪些專案、哪些內容已定案、哪些 agent 會用；`init` 預覽，使用者同意後 `--apply`，再填好 `INDEX.md` 與 `STATUS.md`。
 
-**已經有檔案的資料夾**：先讀 [references/reorganize.md](references/reorganize.md)。盤點、提案、使用者同意後才搬。只想加上索引與 log、不搬任何東西，用 `init --adopt`。
+**已經有檔案的資料夾**：先讀 [references/reorganize.md](references/reorganize.md)。盤點、提案、使用者同意後才搬。只想加上索引與 log、不搬任何東西，用 `init --adopt`。原本就有自己的索引或 log，照該檔最後一節沿用，不另建一套。
 
 **日常工作**：開工照「一次只看一片」；收工照下一節。
 
@@ -93,7 +93,7 @@ W rotate                         # 把舊紀錄移到按月的檔案
 
 ## 多個 agent 一起用
 
-- 規則只寫一份在 `AGENTS.md`；`CLAUDE.md`、`GEMINI.md` 只負責指向它。各家自己的記憶功能別的 agent 看不到，所以進度和決定一定要寫回資料夾。
+- 規則只寫一份，預設在 `AGENTS.md`；`CLAUDE.md`、`GEMINI.md` 只負責指向它。若使用者的規則原本就寫在其中一份，留在原處，讓其他入口檔指向它。各家自己的記憶功能別的 agent 看不到，所以進度和決定一定要寫回資料夾。
 - 改檔案前再讀一次最新內容。發現不是自己改的內容，保留它並查 `recent`，不要還原。
 - 開工時若 `STATUS.md` 顯示別的 agent 正在改同一批檔案，先告訴使用者。
 - 說法互相衝突時：使用者當下的指示 > `01_` 核心參考 > 檔案實際內容 > `STATUS.md` > `LOG.md` > agent 自己的記憶。發現過時的紀錄就順手修正 `STATUS.md`；歷史 log 不改，另記一筆更正。

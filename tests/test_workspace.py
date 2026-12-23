@@ -36,7 +36,7 @@ class WorkspaceTest(unittest.TestCase):
         (self.root / "CLAUDE.md").write_text("mine", "utf-8")
         self.run_cli("init", "--apply")
         self.assertEqual((self.root / "CLAUDE.md").read_text("utf-8"), "mine")
-        self.assertIn("沒有指向 AGENTS.md", self.run_cli("check", code=1))
+        self.assertIn("CLAUDE.md 沒有指向", self.run_cli("check", code=1))
 
     def test_fresh_workspace_is_healthy(self):
         self.run_cli("init", "--apply")
@@ -105,6 +105,27 @@ class WorkspaceTest(unittest.TestCase):
         out = self.run_cli("check", code=1)
         self.assertIn("不存在的路徑：網站/沒有這個", out)
         self.assertNotIn("網站/repo", out)
+
+    def test_rules_may_live_in_any_entry_file(self):
+        self.run_cli("init", "--apply")
+        (self.root / "GEMINI.md").write_text(f"規則：讀 {self.home.name}/", "utf-8")
+        (self.root / "CLAUDE.md").write_text("@GEMINI.md", "utf-8")
+        (self.root / "AGENTS.md").write_text("先讀 CLAUDE.md", "utf-8")
+        self.assertIn("沒有發現問題", self.run_cli("check"))
+        (self.root / "GEMINI.md").write_text("先讀 AGENTS.md", "utf-8")
+        self.assertIn("沒有指向", self.run_cli("check", code=1))
+
+    def test_commands_and_date_only_rows_are_not_false_alarms(self):
+        self.run_cli("init", "--apply")
+        with (self.home / "INDEX.md").open("a", encoding="utf-8") as handle:
+            handle.write("\n`python3 ~/tools/a.py --root . check`\n")
+        with (self.home / "LOG.md").open("a", encoding="utf-8") as handle:
+            for stamp in ("2030-01-02", "2030-01-02 10:00", "2030-01-02", "2030-01-01 09:00"):
+                handle.write(f"| {stamp} | a | b | c | d |\n")
+        self.assertIn("沒有發現問題", self.run_cli("check"))
+        with (self.home / "LOG.md").open("a", encoding="utf-8") as handle:
+            handle.write("| 2030-01-03 | a | b | c | d |\n")
+        self.assertIn("1 處時間順序顛倒", self.run_cli("check", code=1))
 
     def test_check_finds_real_problems(self):
         self.run_cli("init", "--apply")
