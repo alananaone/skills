@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""分層工作區工具：map / init / recent / log / check / rotate。只用標準函式庫。"""
+"""多專案工作區工具：map / init / recent / log / check / rotate。只用標準函式庫。"""
 import argparse
 import contextlib
 import datetime as dt

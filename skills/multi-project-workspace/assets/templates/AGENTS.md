@@ -17,4 +17,4 @@
 - 搬移、改名、刪除前先取得同意。
 - log 不寫密碼、金鑰、個資。
 
-有 `layered-workspace` skill 時，用它執行以上步驟。
+有 `multi-project-workspace` skill 時，用它執行以上步驟。

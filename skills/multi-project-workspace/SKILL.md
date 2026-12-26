@@ -1,9 +1,9 @@
 ---
-name: layered-workspace
+name: multi-project-workspace
 description: 替「一個組織、底下很多專案」的大型本機資料夾建立清楚的層級，並讓每個 agent 編輯完都留下 log，使下一個 agent（不論 Claude Code、Codex、Gemini、Antigravity、Cursor）能接手進度。用於：整理或規劃專案資料夾結構、資料夾太亂找不到檔案、建立 AGENTS.md／索引／進度表、多個 agent 協作同一個資料夾、寫編輯紀錄或交接、接續別的 agent 的工作、log 太長要輪替、檢查結構健康。資料夾裡已有 workspace.json 時，每次開工與收工都要用。Use for organising a large multi-project folder into layers and keeping a cross-agent edit log. 不用於個人筆記或知識庫、單一程式 repo 的架構、只整理下載資料夾。
 ---
 
-# 分層工作區
+# 多專案工作區
 
 把一個組織的大型資料夾變成任何 agent 都能接手的工作現場。它管三件事：
 

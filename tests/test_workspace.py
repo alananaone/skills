@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parent.parent / "skills/layered-workspace/scripts/workspace.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "skills/multi-project-workspace/scripts/workspace.py"
 
 
 class WorkspaceTest(unittest.TestCase):
